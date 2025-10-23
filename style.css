@@ -1,0 +1,276 @@
+/* --- Base Styles & Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --accent-color: #e74c3c;
+    --background-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --light-text: #7f8c8d;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1em;
+}
+
+h1, h2, h3 {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5em;
+    position: relative;
+    padding-bottom: 0.5em;
+    margin-bottom: 1.5em;
+}
+
+.section-title::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    text-align: center;
+    padding: 5em 1em;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2em;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    display: inline-block;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.leetcode-icon {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  filter: invert(1);
+}
+
+
+.profile-pic {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    object-fit: cover;
+    margin-bottom: 1em;
+    transition: transform 0.3s ease;
+}
+.profile-pic:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.social-links {
+    margin-top: 1em;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.5em;
+    margin: 0 0.8em;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+/* --- General Section Styling --- */
+.section {
+    padding: 4em 2em;
+    background-color: var(--card-bg);
+    margin: 2em 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+.section:hover {
+    transform: translateY(-5px);
+}
+
+/* --- Skills Section --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5em;
+}
+
+.skill-card {
+    background-color: var(--background-color);
+    padding: 1.5em;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* --- Experience Timeline --- */
+.timeline {
+    position: relative;
+    padding-left: 2em;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 4px;
+    height: 100%;
+    background-color: #ddd;
+    border-radius: 2px;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 2em;
+    padding-left: 2em;
+}
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background-color: var(--primary-color);
+    border: 4px solid var(--background-color);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+.job-dates {
+    font-style: italic;
+    color: var(--light-text);
+}
+
+/* --- Projects Section --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2em;
+}
+.project-card {
+    background: var(--background-color);
+    padding: 2em;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.project-card h3 {
+    color: var(--primary-color);
+}
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: auto;
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+.project-link i {
+    margin-right: 8px;
+}
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Education & Achievements --- */
+.credentials-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+}
+.credential-item {
+    flex: 1;
+    min-width: 300px;
+}
+.credential-item ul {
+    list-style-type: none;
+    padding: 0;
+}
+.credential-item li {
+    background: var(--background-color);
+    padding: 1em;
+    margin-bottom: 1em;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2em;
+    background-color: var(--secondary-color);
+    color: #fff;
+    margin-top: 2em;
+}
+footer p {
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* --- Animations (for fade-in effect) --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.fade-in-up.delay-1 {
+    animation-delay: 0.2s;
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2em;
+    }
+    .hero-section {
+        padding: 4em 1em;
+    }
+    .profile-card {
+        padding: 1.5em;
+    }
+    .projects-grid, .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
